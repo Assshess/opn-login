@@ -14,11 +14,11 @@ val keyProps = Properties().apply {
 }
 
 android {
-    namespace = "app.opnlogin"
+    namespace = "io.github.assshess.opnlogin"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "app.opnlogin"
+        applicationId = "io.github.assshess.opnlogin"
         minSdk = 26
         targetSdk = 36
         versionCode = 3

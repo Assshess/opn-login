@@ -1,4 +1,4 @@
-package app.opnlogin
+package io.github.assshess.opnlogin
 
 import android.app.Notification
 import android.app.NotificationChannel

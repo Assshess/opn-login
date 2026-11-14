@@ -1,4 +1,4 @@
-package app.opnlogin
+package io.github.assshess.opnlogin
 
 import android.content.Context
 import android.content.Intent
