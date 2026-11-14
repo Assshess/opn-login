@@ -1,7 +1,10 @@
 # OPN Login
 
-Inicia sesión automáticamente en el portal OPN de la universidad (POST HTTP con usuario y contraseña)
-cada vez que el teléfono se conecta al WiFi de la universidad.
+Inicia sesión automáticamente en el portal OPN de la UCAB Extensión Guayana (POST HTTP con usuario y
+contraseña) cada vez que el teléfono se conecta al WiFi de la universidad.
+
+**App no oficial:** proyecto de un estudiante para estudiantes, sin afiliación con la universidad.
+El trabajo hacia Play Store sigue `docs/PROMPT-play-store.md`.
 
 ## Para usuarios (Android 8.0 o superior)
 
@@ -31,19 +34,21 @@ Notas:
   `application/x-www-form-urlencoded`) **por esa red concreta**, y verifica el acceso a internet con `generate_204`.
 - Se reintenta una sola vez por conexión (30 min de gracia).
 
-## Configuración pendiente
+## Portal
 
-La URL por defecto es `http://192.0.2.1/login.html` (marcador de posición). Cámbiala en
-**Opciones avanzadas → URL del portal** o en `DEFAULT_PORTAL_URL` (`CredentialStore.kt`). Si el formulario real
-usa otros nombres de campo, se ajustan en `PortalClient.login`.
+`http://192.0.2.1/login.html` es la URL real: la IP virtual del controlador Cisco WLC de la universidad
+(`DEFAULT_PORTAL_URL` en `CredentialStore.kt`; editable en **Opciones avanzadas**). El formulario exige los
+campos ocultos de la página y `buttonClicked=4`, y marca el rechazo con `err_flag=1` (`PortalClient.login`).
 
 ## Compilar
 
-Requiere JDK 17–21, Android SDK 36 y Gradle (se incluye `gradlew`):
+Requiere un JDK 21 (Gradle lo elige por `gradle/gradle-daemon-jvm.properties`; si no está en una ruta estándar,
+añade `org.gradle.java.installations.paths=/ruta/al/jdk-21` a `~/.gradle/gradle.properties`) y el Android SDK 36:
 
 ```sh
 cd android
-JAVA_HOME=/ruta/a/jdk-21 ANDROID_HOME=~/Android/Sdk ./gradlew assembleRelease
+./gradlew assembleRelease
+./gradlew lint detekt testDebugUnitTest   # verificación
 # APK: android/app/build/outputs/apk/release/app-release.apk
 ```
 
@@ -53,5 +58,6 @@ la versión anterior.
 
 ## Alternativa técnica (sin app)
 
-`opn_login.py` + `start_tmux.sh` hacen lo mismo desde Termux/Linux (ver docstring del script).
-`mock_portal.py` es un portal falso para pruebas.
+`tools/opn_login.py` + `tools/start_tmux.sh` hacen lo mismo desde Termux/Linux (ver docstring del script).
+`tools/mock_portal.py` es un portal falso para pruebas (usuario `estudiante`, clave `secreta`; el emulador lo
+ve en `http://10.0.2.2:8080/login.html`).
