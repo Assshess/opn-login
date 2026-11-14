@@ -1,0 +1,20 @@
+# Binarios: se publican en Releases o en Play, nunca en git
+*.apk
+*.aab
+*.jks
+*.keystore
+key.properties
+
+# Datos locales y secretos
+credentials.json
+local.properties
+.env*
+
+# Herramientas
+.gradle/
+.kotlin/
+build/
+.idea/
+*.iml
+.claude/settings.local.json
+__pycache__/
