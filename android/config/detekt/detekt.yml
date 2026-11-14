@@ -1,0 +1,6 @@
+# Se construye sobre la configuración por defecto de detekt (--build-upon-default-config).
+# Solo se anotan aquí las desviaciones, cada una con su porqué.
+style:
+  MagicNumber:
+    # Tiempos de espera, códigos HTTP y medidas en dp son legibles en su sitio; un const por cada uno no aclara nada.
+    active: false

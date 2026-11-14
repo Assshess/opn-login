@@ -1,4 +1,7 @@
 plugins {
-    id("com.android.application") version "8.13.2" apply false
-    id("org.jetbrains.kotlin.android") version "2.2.21" apply false
+    alias(libs.plugins.android.application) apply false
+    // AGP 9 trae Kotlin integrado; declararlo aquí solo fija la versión del compilador (2.4.x en vez de la que trae AGP).
+    alias(libs.plugins.kotlin.android) apply false
+    alias(libs.plugins.roborazzi) apply false
+    alias(libs.plugins.kover) apply false
 }

@@ -1,0 +1,89 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>CyclomaticComplexMethod:LoginRunner.kt$LoginRunner$@Synchronized fun run(context: Context, force: Boolean): String</ID>
+    <ID>CyclomaticComplexMethod:PortalClient.kt$PortalClient$fun login(url: String, user: String, pass: String, network: Network?): LoginResult</ID>
+    <ID>LongMethod:LoginRunner.kt$LoginRunner$@Synchronized fun run(context: Context, force: Boolean): String</ID>
+    <ID>LongParameterList:LoginRunner.kt$LoginRunner$( ctx: Context, store: CredentialStore, cfg: Config, handle: Long, ssid: String?, result: LoginResult, )</ID>
+    <ID>LongParameterList:Notifier.kt$Notifier$(ctx: Context, channel: String, channelName: String, importance: Int, id: Int, title: String, text: String)</ID>
+    <ID>LoopWithTooManyJumpStatements:LoginRunner.kt$LoginRunner$for</ID>
+    <ID>LoopWithTooManyJumpStatements:PortalClient.kt$PortalClient$for</ID>
+    <ID>MatchingDeclarationName:Receivers.kt$BootReceiver : BroadcastReceiver</ID>
+    <ID>MaxLineLength:AboutActivity.kt$AboutActivity$"Credenciales: ${if (cfg == null) "sin configurar" else "usuario «${cfg.username}», ${if (cfg.enabled) "activo" else "pausado"}"}"</ID>
+    <ID>MaxLineLength:AboutActivity.kt$AboutActivity$"Inicia sesión automáticamente en el portal cautivo de la universidad (OPN) cuando el teléfono se conecta a una de las redes WiFi que elijas."</ID>
+    <ID>MaxLineLength:AboutActivity.kt$AboutActivity$"• Si te conectas a una red que marcaste y el portal responde, envía tu usuario y contraseña al portal.\n"</ID>
+    <ID>MaxLineLength:AboutActivity.kt$AboutActivity$"• Tus datos se guardan solo en este teléfono (la contraseña, cifrada con el Keystore de Android) y únicamente se envían a la URL del portal configurada."</ID>
+    <ID>MaxLineLength:AboutActivity.kt$AboutActivity$.</ID>
+    <ID>MaxLineLength:AboutActivity.kt$AboutActivity$HistoryStore.add(this@AboutActivity, HistoryStore.INFO, null, if (on) "Registro detallado activado." else "Registro detallado desactivado.")</ID>
+    <ID>MaxLineLength:AboutActivity.kt$AboutActivity$box.addView(Ui.label(this, "Guarda en el teléfono el flujo interno y extractos de las respuestas del portal (nunca la contraseña).", 12f, color = R.color.text2))</ID>
+    <ID>MaxLineLength:AboutActivity.kt$AboutActivity$content.addView(Ui.menuRow(this, "GitHub", "github.com/Assshess") { open(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/Assshess"))) })</ID>
+    <ID>MaxLineLength:AboutActivity.kt$AboutActivity$getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("OPN Login debug", text))</ID>
+    <ID>MaxLineLength:AboutActivity.kt$AboutActivity$open(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:ssanperezdev26@gmail.com")).putExtra(Intent.EXTRA_SUBJECT, "OPN Login $versionName"))</ID>
+    <ID>MaxLineLength:AboutActivity.kt$AboutActivity$startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK))</ID>
+    <ID>MaxLineLength:AboutActivity.kt$AboutActivity$try { startActivity(intent) } catch (e: ActivityNotFoundException) { toast("No hay ninguna app para abrir esto.") }</ID>
+    <ID>MaxLineLength:HistoryActivity.kt$HistoryActivity$addView(Ui.label(this@HistoryActivity, fmt.format(Date(e.time)) + (e.ssid?.let { " · $it" } ?: ""), 12f, color = R.color.text2))</ID>
+    <ID>MaxLineLength:HistoryActivity.kt$HistoryActivity$listBox</ID>
+    <ID>MaxLineLength:HistoryStore.kt$HistoryStore$/** Historial de acciones de la app (history.json en almacenamiento privado, máx. [MAX] entradas). Nunca guarda contraseñas. */</ID>
+    <ID>MaxLineLength:LoginRunner.kt$LoginRunner$"No se pudo leer el nombre de la red (falta el permiso de ubicación o la ubicación está apagada): no se inicia sesión."</ID>
+    <ID>MaxLineLength:LoginRunner.kt$LoginRunner$/** Devuelve un mensaje legible con lo ocurrido (para mostrarlo en la UI). [force] = prueba manual en cualquier WiFi. */</ID>
+    <ID>MaxLineLength:LoginRunner.kt$LoginRunner$msg = "El portal rechazó tus credenciales (HTTP ${result.code}). Login automático pausado: corrígelas en la app."</ID>
+    <ID>MaxLineLength:LoginRunner.kt$LoginRunner$msg = "El portal respondió (HTTP ${result.code}) pero aún no hay internet. Revisa tu usuario y contraseña."</ID>
+    <ID>MaxLineLength:MainActivity.kt$MainActivity$!(url.startsWith("http://") || url.startsWith("https://")) -&gt; return toast("La URL del portal debe empezar con http:// o https://")</ID>
+    <ID>MaxLineLength:MainActivity.kt$MainActivity$"Último intento (${DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(it.time))}):\n${it.message}"</ID>
+    <ID>MaxLineLength:MainActivity.kt$MainActivity$HistoryStore.add(this, HistoryStore.INFO, null, if (old == null) "Configuración guardada (usuario «$user»)." else "Configuración actualizada (usuario «$user»).")</ID>
+    <ID>MaxLineLength:MainActivity.kt$MainActivity$HistoryStore.add(this@MainActivity, HistoryStore.INFO, null, if (on) "Login automático activado." else "Login automático pausado.")</ID>
+    <ID>MaxLineLength:MainActivity.kt$MainActivity$col</ID>
+    <ID>MaxLineLength:MainActivity.kt$MainActivity$col.addView(Ui.menuRow(this, "Acerca de", "Versión, créditos y opciones de desarrollador") { startActivity(Intent(this, AboutActivity::class.java)) })</ID>
+    <ID>MaxLineLength:MainActivity.kt$MainActivity$col.addView(Ui.menuRow(this, "Historial", "Lo que ha hecho la app") { startActivity(Intent(this, HistoryActivity::class.java)) })</ID>
+    <ID>MaxLineLength:MainActivity.kt$MainActivity$if</ID>
+    <ID>MaxLineLength:MainActivity.kt$MainActivity$rowNetworks = Ui.menuRow(this, "Redes WiFi", "") { startActivity(Intent(this, NetworksActivity::class.java)) } as LinearLayout</ID>
+    <ID>MaxLineLength:NetworksActivity.kt$NetworksActivity$"Activa solo las redes de la universidad. La app inicia sesión únicamente en las que marques; en cualquier otra no hace nada."</ID>
+    <ID>MaxLineLength:NetworksActivity.kt$NetworksActivity$"La Ubicación del teléfono está apagada y Android oculta los nombres de las redes. Enciéndela en Ajustes."</ID>
+    <ID>MaxLineLength:NetworksActivity.kt$NetworksActivity$"Para ver y reconocer los nombres de las redes, Android exige el permiso de Ubicación (elige «Precisa»). La app no usa tu ubicación para nada más."</ID>
+    <ID>MaxLineLength:NetworksActivity.kt$NetworksActivity$HistoryStore.add(this, HistoryStore.INFO, name, if (on) "Red «$name» activada para el login automático." else "Red «$name» desactivada.")</ID>
+    <ID>MaxLineLength:NetworksActivity.kt$NetworksActivity$content.addView(Ui.label(this, "Para una red que no aparece (fuera de alcance u oculta). Escribe su nombre exacto.", 13f, color = R.color.text2))</ID>
+    <ID>MaxLineLength:NetworksActivity.kt$NetworksActivity$if (seen.any { it.equals(name, ignoreCase = true) } &amp;&amp; !current.equals(name, ignoreCase = true)) add("Conectada antes")</ID>
+    <ID>MaxLineLength:NetworksActivity.kt$NetworksActivity$listBox.addView(Ui.label(this, "Aún no hay redes que mostrar. Conéctate a la red de la universidad, pulsa «Buscar redes cercanas» o añádela por nombre.", 14f, color = R.color.text2))</ID>
+    <ID>MaxLineLength:NetworksActivity.kt$NetworksActivity$requestPermissions(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION), 2)</ID>
+    <ID>MaxLineLength:NetworksActivity.kt$NetworksActivity$toast(if (Wifi.startScan(this)) "Buscando redes…" else "Android limitó el escaneo; mostrando los últimos resultados.")</ID>
+    <ID>MaxLineLength:Notifier.kt$Notifier$/** Notificación fija del servicio: importancia mínima (sin sonido ni icono en la barra de estado en la mayoría de teléfonos). */</ID>
+    <ID>MaxLineLength:Notifier.kt$Notifier$ctx</ID>
+    <ID>MaxLineLength:Notifier.kt$Notifier$nm.createNotificationChannel(NotificationChannel("opn_service", "Vigilando el WiFi", NotificationManager.IMPORTANCE_MIN))</ID>
+    <ID>MaxLineLength:Notifier.kt$Notifier$private</ID>
+    <ID>MaxLineLength:Notifier.kt$Notifier$show(ctx, CH_PROBLEM, "Problemas del login", NotificationManager.IMPORTANCE_DEFAULT, 2, "OPN: requiere atención", text)</ID>
+    <ID>MaxLineLength:PortalClient.kt$PortalClient$DebugLog.d("POST $url campos: ${fields.keys.joinToString()} (página previa: ${if (page == null) "no disponible" else "${page.length} bytes"})")</ID>
+    <ID>MaxLineLength:PortalClient.kt$PortalClient$DebugLog.d("POST HTTP $code location=${conn.getHeaderField("Location")} len=${resp.length}\n${resp.takeLast(1500)}")</ID>
+    <ID>MaxLineLength:PortalClient.kt$PortalClient$String((if (code &gt;= 400) conn.errorStream else conn.inputStream)?.use { it.readNBytes(max) } ?: ByteArray(0))</ID>
+    <ID>MaxLineLength:PortalClient.kt$PortalClient$conn = open(url, network).apply { connectTimeout = 3000; readTimeout = 4000; instanceFollowRedirects = false }</ID>
+    <ID>MaxLineLength:PortalClient.kt$PortalClient$val resp = String((if (code &gt;= 400) conn.errorStream else conn.inputStream)?.use { it.readNBytes(65536) } ?: ByteArray(0))</ID>
+    <ID>MaxLineLength:PortalClientTest.kt$PortalClientTest$assertTrue("faltan usuario o clave en: $body", body.contains("username=estudiante") &amp;&amp; body.contains("password=malaclave"))</ID>
+    <ID>MaxLineLength:Ui.kt$Ui$/** Constructores de vistas compartidos por todas las pantallas. Todos los colores salen de res/values(-night)/colors.xml. */</ID>
+    <ID>MaxLineLength:Ui.kt$Ui$addView(content, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))</ID>
+    <ID>MaxLineLength:Ui.kt$Ui$layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ctx.dp(52)).apply { topMargin = ctx.dp(12) }</ID>
+    <ID>MaxLineLength:WatchService.kt$WatchService$/** Los eventos llegan en ráfaga; LoginRunner es sincronizado y recuerda la red, así que los duplicados salen rápido. */</ID>
+    <ID>MaxLineLength:Wifi.kt$Wifi$/** Acceso al nombre (SSID) de las redes. Android lo oculta si no hay permiso de ubicación o la ubicación está apagada. */</ID>
+    <ID>MaxLineLength:Wifi.kt$Wifi$runCatching { ctx.applicationContext.getSystemService(WifiManager::class.java)?.startScan() == true }.getOrDefault(false)</ID>
+    <ID>NestedBlockDepth:LoginRunner.kt$LoginRunner$@Synchronized fun run(context: Context, force: Boolean): String</ID>
+    <ID>ReturnCount:LoginRunner.kt$LoginRunner$@Synchronized fun run(context: Context, force: Boolean): String</ID>
+    <ID>ReturnCount:MainActivity.kt$MainActivity$private fun save()</ID>
+    <ID>ReturnCount:Wifi.kt$Wifi$@Suppress("DEPRECATION") fun currentSsid(ctx: Context): String?</ID>
+    <ID>SwallowedException:AboutActivity.kt$AboutActivity$e: ActivityNotFoundException</ID>
+    <ID>SwallowedException:CredentialStore.kt$CredentialStore$e: Exception</ID>
+    <ID>SwallowedException:DebugLog.kt$DebugLog$e: Exception</ID>
+    <ID>SwallowedException:HistoryStore.kt$HistoryStore$e: Exception</ID>
+    <ID>SwallowedException:PortalClient.kt$PortalClient$e: IOException</ID>
+    <ID>SwallowedException:Settings.kt$Settings$e: Exception</ID>
+    <ID>SwallowedException:Wifi.kt$Wifi$e: SecurityException</ID>
+    <ID>TooGenericExceptionCaught:CredentialStore.kt$CredentialStore$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:DebugLog.kt$DebugLog$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:HistoryStore.kt$HistoryStore$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:NetworkWatcher.kt$NetworkWatcher$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Settings.kt$Settings$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:WatchService.kt$WatchService$e: Exception</ID>
+    <ID>TooManyFunctions:AboutActivity.kt$AboutActivity : Activity</ID>
+    <ID>TooManyFunctions:CredentialStore.kt$CredentialStore</ID>
+    <ID>TooManyFunctions:Settings.kt$Settings</ID>
+    <ID>UnusedPrivateMember:CredentialStore.kt$CredentialStore$private fun JSONArray?.toList(): List&lt;String&gt;</ID>
+  </CurrentIssues>
+</SmellBaseline>
