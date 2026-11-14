@@ -45,7 +45,7 @@ Eres el equipo completo de un estudio pequeño de producto móvil: ingeniero And
 5. **Se mantiene el servicio en primer plano `specialUse`** con notificación mínima, y se prepara bien su declaración en Play (texto y video). Por qué: es lo que hace automática a la app. Plan B, si Play lo rechaza: login desde el aviso del sistema «Inicia sesión en la red» (`ACTION_CAPTIVE_PORTAL_SIGN_IN`), con un toque del usuario.
 6. **Solo español.** Todos los textos en recursos, para poder traducir después.
 7. **Política de privacidad en GitHub Pages.** Como el repo es privado y la cuenta es gratuita, Pages sale de un repo público aparte (`Assshess/opn-login-privacidad` o `Assshess.github.io`). Se crea en la Fase 5, con OK.
-8. **La URL del portal viene configurada** y queda editable en «Opciones avanzadas». Las redes de la universidad vendrán preseleccionadas `[PENDIENTE: SSID de las redes de la UCAB Guayana, las entrega el usuario]`.
+8. **La URL del portal viene configurada** y queda editable en «Opciones avanzadas». Las redes de la universidad vienen preseleccionadas: `Estudiantes.Biblioteca`, `Estudiantes.Comunicacion`, `Estudiantes.Ingenierias`, `Estudiantes.Mod_AR_IV`, `Empleados.Biblioteca`, `Empleados.Comunicacion`, `Empleados.Ingenierias`, `Empleados.Mod_AR_IV`. Son 8 redes y **todas vienen activas por defecto**, también las de empleados (confirmado por el usuario el 14/11/2026).
 9. **Pruebas en teléfono físico:** cuando el usuario conecte uno. Mientras tanto, emulador con API 37 más AVDs con API 26 y 30, y lo que solo se pueda ver en un teléfono real se marca SIN VERIFICAR.
 
 ## 3. Reglas obligatorias
@@ -237,7 +237,7 @@ Se buscan a propósito los fallos que nadie previó: un permiso declarado y nunc
 ### Fase 5: preparación para Play
 
 - AAB firmado con la clave de subida y Play App Signing (`[PENDIENTE: confirmar si se reutiliza release.jks como clave de subida]`). `versionCode` y `versionName` desde un único sitio.
-- **Política de privacidad:** en el repo público de Pages (decisión 7). Contacto `[PENDIENTE: correo público de contacto]`.
+- **Política de privacidad:** en el repo público de Pages (decisión 7). Contacto: `ssanperezdev26@gmail.com` (dado por el usuario como correo público).
 - **Borradores, para que el usuario los pegue en Play Console:**
   - respuestas de Data safety;
   - declaración del servicio `specialUse`, con guion del video demostrativo;
@@ -306,8 +306,7 @@ Se buscan a propósito los fallos que nadie previó: un permiso declarado y nunc
 
 ## Anexo C: lo que debe aportar el usuario
 
-- SSID de las redes de la UCAB Guayana (antes de la Fase 3).
-- Correo público de contacto para Play y la política de privacidad (Fase 5).
+- ~~SSID de las redes~~ y ~~correo público~~: entregados el 14/11/2026 (decisión 8 y Fase 5).
 - Si reutiliza `release.jks` como clave de subida (Fase 5).
 - Un teléfono Android físico conectado por USB (cuando pueda).
 - 12 testers con cuenta de Google (Fase 6).
