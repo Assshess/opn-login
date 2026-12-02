@@ -1,11 +1,29 @@
 package io.github.assshess.opnlogin
 
 import android.net.Network
+import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.io.InputStream
 import java.net.HttpURLConnection
 import java.net.URL
 import java.net.URLEncoder
+
+/**
+ * `InputStream.readNBytes` is API 33 and minSdk is 26, so reading a portal response with it crashes on
+ * Android 8–12. Read at most [max] bytes without it.
+ */
+internal fun InputStream.readAtMost(max: Int): ByteArray {
+    val out = ByteArrayOutputStream(minOf(max, 8192))
+    val buffer = ByteArray(8192)
+    var remaining = max
+    while (remaining > 0) {
+        val read = read(buffer, 0, minOf(buffer.size, remaining))
+        if (read < 0) break
+        out.write(buffer, 0, read)
+        remaining -= read
+    }
+    return out.toByteArray()
+}
 
 sealed interface LoginResult {
     /** El portal aceptó el POST. [internet] = resultado de la comprobación posterior (null si no se pudo medir). */
@@ -23,7 +41,7 @@ object PortalClient {
 
     private fun dump(tag: String, code: Int, stream: InputStream?, location: String?) {
         if (!DebugLog.enabled) return
-        val body = stream?.use { String(it.readNBytes(3000)) }.orEmpty()
+        val body = stream?.use { String(it.readAtMost(3000)) }.orEmpty()
         DebugLog.d("$tag HTTP $code location=$location\n$body")
     }
 
@@ -58,7 +76,8 @@ object PortalClient {
         return try {
             conn = open(url, network).apply { connectTimeout = 3000; readTimeout = 4000; instanceFollowRedirects = false }
             val code = conn.responseCode
-            String((if (code >= 400) conn.errorStream else conn.inputStream)?.use { it.readNBytes(max) } ?: ByteArray(0))
+            val stream = if (code >= 400) conn.errorStream else conn.inputStream
+            String(stream?.use { it.readAtMost(max) } ?: ByteArray(0))
         } catch (e: IOException) {
             null
         } finally {
@@ -110,7 +129,8 @@ object PortalClient {
             }
             conn.outputStream.use { it.write(body) }
             val code = conn.responseCode
-            val resp = String((if (code >= 400) conn.errorStream else conn.inputStream)?.use { it.readNBytes(65536) } ?: ByteArray(0))
+            val stream = if (code >= 400) conn.errorStream else conn.inputStream
+            val resp = String(stream?.use { it.readAtMost(65536) } ?: ByteArray(0))
             DebugLog.d("POST HTTP $code location=${conn.getHeaderField("Location")} len=${resp.length}\n${resp.takeLast(1500)}")
             // El portal responde 200 también al fallar: lo marca con err_flag=1 en el formulario
             val errFlag = hiddenFields(resp)["err_flag"]

@@ -3,6 +3,7 @@ package io.github.assshess.opnlogin
 import mockwebserver3.MockResponse
 import mockwebserver3.MockWebServer
 import org.junit.After
+import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -42,5 +43,11 @@ class PortalClientTest {
         assertTrue("faltan los campos ocultos o buttonClicked=4 en: $body",
             body.contains("err_flag=0") && body.contains("redirect_url=") && body.contains("buttonClicked=4"))
         assertTrue("faltan usuario o clave en: $body", body.contains("username=estudiante") && body.contains("password=malaclave"))
+    }
+
+    @Test
+    fun `readAtMost corta en el máximo sin depender de readNBytes`() {
+        assertArrayEquals(byteArrayOf(0, 1, 2, 3), ByteArray(10) { it.toByte() }.inputStream().readAtMost(4))
+        assertArrayEquals(byteArrayOf(0, 1), ByteArray(2) { it.toByte() }.inputStream().readAtMost(10))
     }
 }
