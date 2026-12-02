@@ -29,7 +29,11 @@ class AboutActivity : Activity() {
     private lateinit var tvDiag: TextView
 
     private val versionName: String by lazy { packageManager.getPackageInfo(packageName, 0).versionName.orEmpty() }
-    private val versionCode: Long by lazy { packageManager.getPackageInfo(packageName, 0).longVersionCode }
+    @Suppress("DEPRECATION")
+    private val versionCode: Long by lazy {
+        val info = packageManager.getPackageInfo(packageName, 0)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) info.longVersionCode else info.versionCode.toLong()
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
